@@ -4,6 +4,7 @@ import React, {useState} from 'react'
 import pic01 from '../images/pic01.jpg'
 import pic02 from '../images/pic02.jpg'
 import pic03 from '../images/pic03.jpg'
+import emailjs from 'emailjs-com';
 
 export default function Main(props) {
 
@@ -17,6 +18,12 @@ export default function Main(props) {
   const sendContactForm= (e) => {
     e.preventDefault();
     console.log(contactForm);
+    emailjs.sendForm('service_jvnl04b', 'template_nlgk3vm', e.target.form, '0VEetdClQaNNhp-ot')
+      .then((result) => {
+        console.log('Email inviata:', result.text);
+      }, (error) => {
+        console.log('Errore:', error.text);
+      });
   }
 
   const validateForm = (form) => {
