@@ -62,10 +62,26 @@
     }
   }
 
+  #logo-image {
+    width: 4.5rem;
+    margin-top: 1.1rem;
+    // animation: rotate 30s linear infinite;
+  }
+
+  @keyframes rotate {
+    from {
+      transform: rotate(0deg);
+    }
+
+    to {
+      transform: rotate(360deg);
+    }
+  }
+
   .logo {
-    width: 5.5rem;
-    height: 5.5rem;
-    line-height: 5.5rem;
+    width: 7rem;
+    height: 7rem;
+    line-height: 7rem;
     border: solid _size(border-width) _palette(border);
     border-radius: 100%;
 
@@ -217,17 +233,17 @@
       }
     }
 
-    .logo {
-      width: 4.75rem;
-      height: 4.75rem;
-      line-height: 4.75rem;
+    // .logo {
+    //   width: 4.75rem;
+    //   height: 4.75rem;
+    //   line-height: 4.75rem;
 
-      .icon {
-        &:before {
-          font-size: 1.75rem;
-        }
-      }
-    }
+    //   .icon {
+    //     &:before {
+    //       font-size: 1.75rem;
+    //     }
+    //   }
+    // }
 
     .content {
       .inner {
