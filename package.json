@@ -4,6 +4,7 @@
   "version": "1.0.0",
   "author": "Hunter Chang",
   "dependencies": {
+    "@vercel/speed-insights": "^1.0.12",
     "emailjs-com": "^3.2.0",
     "gatsby": "^5.13.7",
     "gatsby-plugin-manifest": "^5.13.1",
