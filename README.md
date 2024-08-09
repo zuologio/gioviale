@@ -8,3 +8,4 @@ Run `gatsby develop` in the terminal to start the dev site.
 
 - Based on this starter: `https://github.com/codebushi/gatsby-starter-dimension`
 - Created with the command: `gatsby new gatsby-starter-dimension https://github.com/codebushi/gatsby-starter-dimension`
+
