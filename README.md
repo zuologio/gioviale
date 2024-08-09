@@ -1,6 +1,6 @@
 # Gio & Ale website
 
-In order to run the project the first time, it is necessary to install dependencies. The command is `npm install` **with node version 12.0.0**. This old node.js version is compatible with this gatsby project version (2.19.5).
+In order to run the project the first time, it is necessary to install dependencies. The command is `npm install` **with node version 20.14.0**.
 
 Run `gatsby develop` in the terminal to start the dev site.
 
