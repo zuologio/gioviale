@@ -106,19 +106,18 @@ export default function Main(props) {
           <img src={pic02} alt="" />
         </span>
         <p>
-          Adipiscing magna sed dolor elit. Praesent eleifend dignissim arcu,
-          at eleifend sapien imperdiet ac. Aliquam erat volutpat. Praesent
-          urna nisi, fringila lorem et vehicula lacinia quam. Integer
-          sollicitudin mauris nec lorem luctus ultrices.
+          Con una profonda conoscenza delle tecnologie più avanzate e delle ultime tendenze del web, 
+          siamo pronti a trasformare la tua visione in una realtà digitale di successo.
         </p>
         <p>
-          Nullam et orci eu lorem consequat tincidunt vivamus et sagittis
-          libero. Mauris aliquet magna magna sed nunc rhoncus pharetra.
-          Pellentesque condimentum sem. In efficitur ligula tate urna.
-          Maecenas laoreet massa vel lacinia pellentesque lorem ipsum dolor.
-          Nullam et orci eu lorem consequat tincidunt. Vivamus et sagittis
-          libero. Mauris aliquet magna magna sed nunc rhoncus amet feugiat
-          tempus.
+          Cosa Offriamo:
+
+          <ul>
+            <li><strong>Soluzioni Personalizzate</strong>: Ogni sito web è unico e progettato su misura per rispondere alle esigenze specifiche della tua attività.</li> 
+            <li><strong>Design Accattivante</strong>: Creiamo interfacce utente intuitive e visivamente attraenti che catturano l’attenzione dei tuoi clienti.</li>
+            <li><strong>Ottimizzazione SEO</strong>: Miglioriamo la visibilità del tuo sito sui motori di ricerca per attirare più visitatori e potenziali clienti.</li>
+            <li><strong>Supporto Continuo</strong>: Offriamo assistenza e aggiornamenti costanti per garantire che il tuo sito rimanga sempre al passo con i tempi.</li>
+          </ul>
         </p>
         {close}
       </article>
@@ -136,8 +135,8 @@ export default function Main(props) {
         </span>
         <p>
           Siamo Alessandro e Giovanni, due professionisti con esperienze complementari che ci permettono di affrontare ogni progetto web con una visione a 360 gradi. <br />
-          Alessandro, con un dottorato di ricerca e una profonda competenza nel machine learning, porta un approccio innovativo e analitico, capace di affrontare anche le sfide più complesse. <br />
-          Giovanni, con oltre 15 anni di esperienza nel settore, ha una conoscenza approfondita delle migliori tecnologie e tendenze del mondo web. 
+          Alessandro, sviluppatore da più di 5 anni e con un dottorato di ricerca sull'intelligenza artificiale, porta un approccio innovativo ed analitico, capace di affrontare anche le sfide più complesse. <br />
+          Giovanni, con oltre 15 anni di esperienza nel settore, ha una conoscenza approfondita delle migliori tecnologie e tendenze del mondo web, sapendo trasformare le idee in realtà digitali di qualità.
         </p>
         <p>
           Insieme, uniamo le nostre forze per offrirti soluzioni complete, innovative e su misura per le tue esigenze.
