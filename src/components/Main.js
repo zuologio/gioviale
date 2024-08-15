@@ -3,7 +3,8 @@ import PropTypes from 'prop-types'
 import React, {useState} from 'react'
 import pic01 from '../images/pic01.jpg'
 import pic02 from '../images/pic02.jpg'
-import pic03 from '../images/pic03.jpg'
+import gio from '../images/gio.jpeg'
+import ale from '../images/ale.jpeg'
 import emailjs from 'emailjs-com';
 
 export default function Main(props) {
@@ -105,11 +106,11 @@ export default function Main(props) {
         <span className="image main">
           <img src={pic02} alt="" />
         </span>
-        <p>
+        <p style={{ textAlign: 'justify' }}>
           Con una profonda conoscenza delle tecnologie più avanzate e delle ultime tendenze del web, 
           siamo pronti a trasformare la tua visione in una realtà digitale di successo.
         </p>
-        <p>
+        <p style={{ textAlign: 'justify' }}>
           Cosa Offriamo:
 
           <ul>
@@ -131,14 +132,16 @@ export default function Main(props) {
       >
         <h2 className="major">Chi siamo</h2>
         <span className="image main">
-          <img src={pic03} alt="" />
+          <img src={gio} alt="Giovanni" />
+          <img src={ale} alt="Alessandro" />
         </span>
-        <p>
-          Siamo Alessandro e Giovanni, due professionisti con esperienze complementari che ci permettono di affrontare ogni progetto web con una visione a 360 gradi. <br />
-          Alessandro, sviluppatore da più di 5 anni e con un dottorato di ricerca sull'intelligenza artificiale, porta un approccio innovativo ed analitico, capace di affrontare anche le sfide più complesse. <br />
+        <p style={{ textAlign: 'justify' }}>
+          Siamo Giovanni ed Alessandro, due professionisti che sviluppano soluzioni web presso un'azienda internazionale leader nel settore biomedicale. 
+          Abbiamo esperienze complementari che ci permettono di affrontare ogni progetto web con una visione a 360 gradi. <br />
           Giovanni, con oltre 15 anni di esperienza nel settore, ha una conoscenza approfondita delle migliori tecnologie e tendenze del mondo web, sapendo trasformare le idee in realtà digitali di qualità.
+          Alessandro, sviluppatore da più di 5 anni e con un dottorato di ricerca sull'intelligenza artificiale, porta un approccio innovativo ed analitico, capace di affrontare anche le sfide più complesse. <br />
         </p>
-        <p>
+        <p style={{ textAlign: 'justify' }}>
           Insieme, uniamo le nostre forze per offrirti soluzioni complete, innovative e su misura per le tue esigenze.
         </p>
         {close}
