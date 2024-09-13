@@ -3,8 +3,11 @@ import PropTypes from 'prop-types'
 import React, {useState} from 'react'
 import pic01 from '../images/pic01.jpg'
 import pic02 from '../images/pic02.jpg'
-import pic03 from '../images/pic03.jpg'
+import gio from '../images/gio.jpeg'
+import ale from '../images/ale.jpeg'
 import emailjs from 'emailjs-com';
+import Snackbar from '@mui/material/Snackbar';
+import SnackbarContent from '@mui/material/SnackbarContent';
 
 export default function Main(props) {
 
@@ -15,15 +18,28 @@ export default function Main(props) {
     message: ''
   }); 
 
+  const [snackbarOpen, setSnackbarOpen] = useState(false);
+
+  const handleSnackbarOpen = () => {
+    setSnackbarOpen(true);
+  };
+
+  const handleSnackbarClose = (event, reason) => {
+    if (reason === 'clickaway') {
+      return;
+    }
+    setSnackbarOpen(false);
+  };
+
   const sendContactForm= (e) => {
     e.preventDefault();
-    console.log(contactForm);
     emailjs.sendForm('service_jvnl04b', 'template_nlgk3vm', e.target.form, '0VEetdClQaNNhp-ot')
       .then((result) => {
         console.log('Email inviata:', result.text);
       }, (error) => {
         console.log('Errore:', error.text);
       });
+    handleSnackbarOpen();
   }
 
   const validateForm = (form) => {
@@ -43,6 +59,13 @@ export default function Main(props) {
       // console.log(updatedForm); 
       return updatedForm;
     });
+  };
+
+  const clearForm = () => {
+    setContactForm({
+      name: '',
+      email: '',
+      message: ''});
   };
 
   let close = (
@@ -105,20 +128,19 @@ export default function Main(props) {
         <span className="image main">
           <img src={pic02} alt="" />
         </span>
-        <p>
-          Adipiscing magna sed dolor elit. Praesent eleifend dignissim arcu,
-          at eleifend sapien imperdiet ac. Aliquam erat volutpat. Praesent
-          urna nisi, fringila lorem et vehicula lacinia quam. Integer
-          sollicitudin mauris nec lorem luctus ultrices.
+        <p style={{ textAlign: 'justify' }}>
+          Con una profonda conoscenza delle tecnologie più avanzate e delle ultime tendenze del web, 
+          siamo pronti a trasformare la tua visione in una realtà digitale di successo.
         </p>
-        <p>
-          Nullam et orci eu lorem consequat tincidunt vivamus et sagittis
-          libero. Mauris aliquet magna magna sed nunc rhoncus pharetra.
-          Pellentesque condimentum sem. In efficitur ligula tate urna.
-          Maecenas laoreet massa vel lacinia pellentesque lorem ipsum dolor.
-          Nullam et orci eu lorem consequat tincidunt. Vivamus et sagittis
-          libero. Mauris aliquet magna magna sed nunc rhoncus amet feugiat
-          tempus.
+        <p style={{ textAlign: 'justify' }}>
+          Cosa Offriamo:
+
+          <ul>
+            <li><strong>Soluzioni Personalizzate</strong>: Ogni sito web è unico e progettato su misura per rispondere alle esigenze specifiche della tua attività.</li> 
+            <li><strong>Design Accattivante</strong>: Creiamo interfacce utente intuitive e visivamente attraenti che catturano l’attenzione dei tuoi clienti.</li>
+            <li><strong>Ottimizzazione SEO</strong>: Miglioriamo la visibilità del tuo sito sui motori di ricerca per attirare più visitatori e potenziali clienti.</li>
+            <li><strong>Supporto Continuo</strong>: Offriamo assistenza e aggiornamenti costanti per garantire che il tuo sito rimanga sempre al passo con i tempi.</li>
+          </ul>
         </p>
         {close}
       </article>
@@ -132,14 +154,16 @@ export default function Main(props) {
       >
         <h2 className="major">Chi siamo</h2>
         <span className="image main">
-          <img src={pic03} alt="" />
+          <img src={gio} alt="Giovanni" />
+          <img src={ale} alt="Alessandro" />
         </span>
-        <p>
-          Siamo Alessandro e Giovanni, due professionisti con esperienze complementari che ci permettono di affrontare ogni progetto web con una visione a 360 gradi. <br />
-          Alessandro, con un dottorato di ricerca e una profonda competenza nel machine learning, porta un approccio innovativo e analitico, capace di affrontare anche le sfide più complesse. <br />
-          Giovanni, con oltre 15 anni di esperienza nel settore, ha una conoscenza approfondita delle migliori tecnologie e tendenze del mondo web. 
+        <p style={{ textAlign: 'justify' }}>
+          Siamo Giovanni ed Alessandro, due professionisti che sviluppano soluzioni web presso un'azienda internazionale leader nel settore biomedicale. 
+          Abbiamo esperienze complementari che ci permettono di affrontare ogni progetto web con una visione a 360 gradi. <br />
+          Giovanni, con oltre 15 anni di esperienza nel settore, ha una conoscenza approfondita delle migliori tecnologie e tendenze del mondo web, sapendo trasformare le idee in realtà digitali di qualità.
+          Alessandro, sviluppatore da più di 5 anni e con un dottorato di ricerca sull'intelligenza artificiale, porta un approccio innovativo ed analitico, capace di affrontare anche le sfide più complesse. <br />
         </p>
-        <p>
+        <p style={{ textAlign: 'justify' }}>
           Insieme, uniamo le nostre forze per offrirti soluzioni complete, innovative e su misura per le tue esigenze.
         </p>
         {close}
@@ -174,11 +198,12 @@ export default function Main(props) {
               <input type="button" value="Invia" className="special" onClick={sendContactForm} disabled={!isFormValid} />
             </li>
             <li>
-              <input type="reset" value="Reset" />
+              <input type="reset" value="Reset" onClick={clearForm}/>
             </li>
           </ul>
         </form>
-        {/* <ul className="icons">
+        {          
+          /* <ul className="icons">
           <li>
             <a
               href="https://twitter.com/HuntaroSan"
@@ -208,6 +233,19 @@ export default function Main(props) {
         </ul> */}
         {close}
       </article>
+      <div>
+        <Snackbar
+          anchorOrigin={{ vertical: 'top', horizontal: 'center' }}
+          open={snackbarOpen}
+          autoHideDuration={6000}
+          onClose={handleSnackbarClose}
+        >
+          <SnackbarContent
+            message="Email inviata con successo!"
+            style={{ backgroundColor: '#577F5D', color: 'white', borderRadius: '5px', justifyContent: 'center'}}
+          />
+        </Snackbar>
+      </div>
     </div>
   )
 }

@@ -64,12 +64,12 @@
 		}
 
 		&.main {
-			display: block;
+			display: flex;
 			margin: (_size(element-margin) * 1.25) 0;
 			width: 100%;
 
 			img {
-				width: 100%;
+				width: 50%;
 			}
 		}
 
