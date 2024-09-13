@@ -31,6 +31,16 @@ export default function Main(props) {
     setSnackbarOpen(false);
   };
 
+  const [isHovered, setIsHovered] = useState(false);
+
+  const handleMouseEnter = () => {
+    setIsHovered(true);
+  };
+
+  const handleMouseLeave = () => {
+    setIsHovered(false);
+  };
+
   const sendContactForm= (e) => {
     e.preventDefault();
     emailjs.sendForm('service_jvnl04b', 'template_nlgk3vm', e.target.form, '0VEetdClQaNNhp-ot')
@@ -91,9 +101,9 @@ export default function Main(props) {
         style={{ display: 'none' }}
       >
         <h2 className="major">Intro</h2>
-        <span className="image main">
+        {/* <span className="image main">
           <img src={pic01} alt="" />
-        </span>
+        </span> */}
         <p>
           Aenean ornare velit lacus, ac varius enim ullamcorper eu. Proin
           aliquam facilisis ante interdum congue. Integer mollis, nisl amet
@@ -154,8 +164,20 @@ export default function Main(props) {
       >
         <h2 className="major">Chi siamo</h2>
         <span className="image main">
-          <img src={gio} alt="Giovanni" />
-          <img src={ale} alt="Alessandro" />
+          <img 
+            src={gio} 
+            alt="Giovanni" 
+            style={{ borderRadius: '100%', padding: '20px', filter: isHovered ? 'grayscale(0%)' : 'grayscale(100%)' }} 
+            onMouseEnter={handleMouseEnter}
+            onMouseLeave={handleMouseLeave}
+          />
+          <img 
+            src={ale} 
+            alt="Alessandro" 
+            style={{ borderRadius: '100%', padding: '20px', filter: isHovered ? 'grayscale(0%)' : 'grayscale(100%)' }} 
+            onMouseEnter={handleMouseEnter}
+            onMouseLeave={handleMouseLeave}
+          />
         </span>
         <p style={{ textAlign: 'justify' }}>
           Siamo Giovanni ed Alessandro, due professionisti che sviluppano soluzioni web presso un'azienda internazionale leader nel settore biomedicale. 
