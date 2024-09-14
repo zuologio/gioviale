@@ -1,13 +1,11 @@
 
 import PropTypes from 'prop-types'
 import React, {useState} from 'react'
-import pic01 from '../images/pic01.jpg'
-import pic02 from '../images/pic02.jpg'
-import gio from '../images/gio.jpeg'
-import ale from '../images/ale.jpeg'
 import emailjs from 'emailjs-com';
 import Snackbar from '@mui/material/Snackbar';
 import SnackbarContent from '@mui/material/SnackbarContent';
+import WhatWeDo from './what-we-do'
+import WhoWeAre from './who-we-are'
 
 export default function Main(props) {
 
@@ -31,15 +29,7 @@ export default function Main(props) {
     setSnackbarOpen(false);
   };
 
-  const [isHovered, setIsHovered] = useState(false);
 
-  const handleMouseEnter = () => {
-    setIsHovered(true);
-  };
-
-  const handleMouseLeave = () => {
-    setIsHovered(false);
-  };
 
   const sendContactForm= (e) => {
     e.preventDefault();
@@ -134,24 +124,7 @@ export default function Main(props) {
         }`}
         style={{ display: 'none' }}
       >
-        <h2 className="major">Cosa Facciamo</h2>
-        <span className="image main">
-          <img src={pic02} alt="" />
-        </span>
-        <p style={{ textAlign: 'justify' }}>
-          Con una profonda conoscenza delle tecnologie più avanzate e delle ultime tendenze del web, 
-          siamo pronti a trasformare la tua visione in una realtà digitale di successo.
-        </p>
-        <p style={{ textAlign: 'justify' }}>
-          Cosa Offriamo:
-
-          <ul>
-            <li><strong>Soluzioni Personalizzate</strong>: Ogni sito web è unico e progettato su misura per rispondere alle esigenze specifiche della tua attività.</li> 
-            <li><strong>Design Accattivante</strong>: Creiamo interfacce utente intuitive e visivamente attraenti che catturano l’attenzione dei tuoi clienti.</li>
-            <li><strong>Ottimizzazione SEO</strong>: Miglioriamo la visibilità del tuo sito sui motori di ricerca per attirare più visitatori e potenziali clienti.</li>
-            <li><strong>Supporto Continuo</strong>: Offriamo assistenza e aggiornamenti costanti per garantire che il tuo sito rimanga sempre al passo con i tempi.</li>
-          </ul>
-        </p>
+        <WhatWeDo/>
         {close}
       </article>
 
@@ -162,32 +135,7 @@ export default function Main(props) {
         }`}
         style={{ display: 'none' }}
       >
-        <h2 className="major">Chi siamo</h2>
-        <span className="image main">
-          <img 
-            src={gio} 
-            alt="Giovanni" 
-            style={{ borderRadius: '100%', padding: '20px', filter: isHovered ? 'grayscale(0%)' : 'grayscale(100%)' }} 
-            onMouseEnter={handleMouseEnter}
-            onMouseLeave={handleMouseLeave}
-          />
-          <img 
-            src={ale} 
-            alt="Alessandro" 
-            style={{ borderRadius: '100%', padding: '20px', filter: isHovered ? 'grayscale(0%)' : 'grayscale(100%)' }} 
-            onMouseEnter={handleMouseEnter}
-            onMouseLeave={handleMouseLeave}
-          />
-        </span>
-        <p style={{ textAlign: 'justify' }}>
-          Siamo Giovanni ed Alessandro, due professionisti che sviluppano soluzioni web presso un'azienda internazionale leader nel settore biomedicale. 
-          Abbiamo esperienze complementari che ci permettono di affrontare ogni progetto web con una visione a 360 gradi. <br />
-          Giovanni, con oltre 15 anni di esperienza nel settore, ha una conoscenza approfondita delle migliori tecnologie e tendenze del mondo web, sapendo trasformare le idee in realtà digitali di qualità.
-          Alessandro, sviluppatore da più di 5 anni e con un dottorato di ricerca sull'intelligenza artificiale, porta un approccio innovativo ed analitico, capace di affrontare anche le sfide più complesse. <br />
-        </p>
-        <p style={{ textAlign: 'justify' }}>
-          Insieme, uniamo le nostre forze per offrirti soluzioni complete, innovative e su misura per le tue esigenze.
-        </p>
+        <WhoWeAre/>
         {close}
       </article>
 
