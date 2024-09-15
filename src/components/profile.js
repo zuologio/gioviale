@@ -15,6 +15,7 @@ function Profile(props) {
     <>
       <img
         src={props.img}
+        alt={props.name}
         style={{ borderRadius: '100%', padding: '20px', filter: isHovered ? 'grayscale(0%)' : 'grayscale(100%)' }}
         onMouseEnter={handleMouseEnter}
         onMouseLeave={handleMouseLeave}
