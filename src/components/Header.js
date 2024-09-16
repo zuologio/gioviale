@@ -10,7 +10,7 @@ const Header = props => (
     </div>
     <div className="content">
       <div className="inner">
-        <h1>Connessi.One</h1>
+        <h1>ZedCode</h1>
         <p>
           La tua visione è la nostra missione. Siamo connessi con te per creare 
           <br />

@@ -1,6 +1,6 @@
 module.exports = {
   siteMetadata: {
-    title: 'Connessi.One',
+    title: 'ZedCode',
     author: 'Alessandro Zandonà & Giovanni Zuolo',
     description: 'Freelance Web Developers based in Padua, Italy',
   },
