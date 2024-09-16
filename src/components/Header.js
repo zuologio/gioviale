@@ -12,7 +12,7 @@ const Header = props => (
       <div className="inner">
         <h1>ZedCode</h1>
         <p>
-          La tua visione è la nostra missione. Siamo connessi con te per creare 
+          La tua visione è la nostra missione. Siamo connessi con te per creare&nbsp; 
           <br />
           soluzioni web innovative e personalizzate, con professionalità e passione
         </p>
