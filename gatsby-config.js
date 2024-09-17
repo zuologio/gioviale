@@ -9,12 +9,13 @@ module.exports = {
     {
       resolve: `gatsby-plugin-manifest`,
       options: {
-        name: 'gatsby-starter-default',
-        short_name: 'starter',
+        name: 'ZedCode',
+        short_name: 'ZedCode',
         start_url: '/',
-        background_color: '#663399',
+        background_color: '#292B2F',
         theme_color: '#663399',
-        display: 'minimal-ui',
+        display: 'standalone',
+        // display: 'minimal-ui',
         icon: 'src/images/logo.png', // This path is relative to the root of the site.
       },
     },
@@ -27,5 +28,6 @@ module.exports = {
       },
     },
     'gatsby-plugin-sass',
+    'gatsby-plugin-offline'
   ],
 }
