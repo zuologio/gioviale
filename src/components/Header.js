@@ -5,7 +5,6 @@ import logo from '../images/logo.png'
 const Header = props => (
   <header id="header" style={props.timeout ? { display: 'none' } : {}}>
     <div className="logo">
-      {/* <span className="icon fa-diamond"></span> */}
       <img id="logo-image" src={logo} alt="logo"></img>
     </div>
     <div className="content">
