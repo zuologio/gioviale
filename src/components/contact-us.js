@@ -26,7 +26,7 @@ function ContactUs() {
   
   const sendContactForm = (e) => {
     e.preventDefault();
-    emailjs.sendForm('service_jvnl04b', 'template_nlgk3vm', e.target.form, '0VEetdClQaNNhp-ot')
+    emailjs.sendForm('ZedCodeSmtp', 'template_nlgk3vm', e.target.form, '0VEetdClQaNNhp-ot')
       .then((result) => {
         console.log('Email inviata:', result.text);
         handleSnackbarOpen();
