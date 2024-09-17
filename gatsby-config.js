@@ -22,7 +22,7 @@ module.exports = {
       resolve: "gatsby-plugin-google-tagmanager",
       options: {
         id: "GTM-M8574SMS",
-        includeInDevelopment: true, // Set to true if you want to include GTM in development
+        includeInDevelopment: false, // Set to true if you want to include GTM in development
         defaultDataLayer: { platform: "gatsby" },
       },
     },
