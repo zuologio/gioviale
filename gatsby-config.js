@@ -16,7 +16,7 @@ module.exports = {
         theme_color: '#663399',
         display: 'standalone',
         // display: 'minimal-ui',
-        icon: 'src/images/logo.png', // This path is relative to the root of the site.
+        icon: 'src/images/logo.webp', // This path is relative to the root of the site.
       },
     },
     {
@@ -28,6 +28,9 @@ module.exports = {
       },
     },
     'gatsby-plugin-sass',
-    'gatsby-plugin-offline'
+    'gatsby-plugin-offline',
+    'gatsby-plugin-image',
+    'gatsby-plugin-sharp',
+    'gatsby-transformer-sharp',
   ],
 }

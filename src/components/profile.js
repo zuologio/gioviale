@@ -1,4 +1,5 @@
-import React, { useState } from 'react'
+import React, { useState } from 'react';
+// import { GatsbyImage, StaticImage } from "gatsby-plugin-image";
 
 function Profile(props) {
   const [isHovered, setIsHovered] = useState(false);
@@ -13,6 +14,7 @@ function Profile(props) {
 
   return (
     <>
+      {/* <StaticImage id="logo-image" src="../images/logo.webp" alt="ZedCode" /> */}
       <img
         src={props.img}
         alt={props.name}
