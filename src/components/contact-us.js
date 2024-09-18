@@ -2,6 +2,7 @@ import React, {useState} from 'react';
 import emailjs from 'emailjs-com';
 import Snackbar from '@mui/material/Snackbar';
 import SnackbarContent from '@mui/material/SnackbarContent';
+import LoadingOverlay from 'react-loading-overlay-ts';
 
 function ContactUs() {
   const [isFormValid, setIsFormValid] = useState(false);
@@ -10,6 +11,7 @@ function ContactUs() {
     email: '',
     message: ''
   }); 
+  const [isLoading, setIsLoading] = useState(false);
   const [snackbarOpen, setSnackbarOpen] = useState(false);
 
   const handleSnackbarOpen = () => {
@@ -26,9 +28,10 @@ function ContactUs() {
   
   const sendContactForm = (e) => {
     e.preventDefault();
+    setIsLoading(true);
     emailjs.sendForm('ZedCodeSmtp', 'template_nlgk3vm', e.target.form, '0VEetdClQaNNhp-ot')
       .then((result) => {
-        console.log('Email inviata:', result.text);
+        setIsLoading(false);
         handleSnackbarOpen();
         clearForm();
       }, (error) => {
@@ -66,32 +69,37 @@ function ContactUs() {
   return (
     <>
       <h2 className="major">Contattaci</h2>
-      <form>
-        <div className="field half first">
-          <label htmlFor="name">Nome</label>
-          <input type="text" name="name" id="name"
-            value={contactForm.name} onChange={(e) => handleInputChange(e, 'name')} />
-        </div>
-        <div className="field half">
-          <label htmlFor="email">Email</label>
-          <input type="text" name="email" id="email"
-            value={contactForm.email} onChange={(e) => handleInputChange(e, 'email')} />
-        </div>
-        <div className="field">
-          <label htmlFor="message">Messaggio</label>
-          <textarea name="message" id="message" rows="4"
-            value={contactForm.message} onChange={(e) => handleInputChange(e, 'message')}></textarea>
-        </div>
-        <ul className="actions">
-          <li>
-            <input type="button" value="Invia" className="special" onClick={sendContactForm} disabled={!isFormValid} />
-          </li>
-          <li>
-            <input type="reset" value="Reset" onClick={clearForm} />
-          </li>
-        </ul>
-      </form>
-
+      <LoadingOverlay
+        active={isLoading}
+        spinner
+        text='Invio mail in corso...'
+      >
+        <form>
+          <div className="field half first">
+            <label htmlFor="name">Nome</label>
+            <input type="text" name="name" id="name"
+              value={contactForm.name} onChange={(e) => handleInputChange(e, 'name')} />
+          </div>
+          <div className="field half">
+            <label htmlFor="email">Email</label>
+            <input type="text" name="email" id="email"
+              value={contactForm.email} onChange={(e) => handleInputChange(e, 'email')} />
+          </div>
+          <div className="field">
+            <label htmlFor="message">Messaggio</label>
+            <textarea name="message" id="message" rows="4"
+              value={contactForm.message} onChange={(e) => handleInputChange(e, 'message')}></textarea>
+          </div>
+          <ul className="actions">
+            <li>
+              <input type="button" value="Invia" className="special" onClick={sendContactForm} disabled={!isFormValid} />
+            </li>
+            <li>
+              <input type="reset" value="Reset" onClick={clearForm} />
+            </li>
+          </ul>
+        </form>
+      </LoadingOverlay>
       <div>
         <Snackbar
           anchorOrigin={{ vertical: 'top', horizontal: 'center' }}
