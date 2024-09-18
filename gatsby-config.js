@@ -5,7 +5,6 @@ module.exports = {
     description: 'Freelance Web Developers based in Padua, Italy',
   },
   plugins: [
-    'gatsby-plugin-react-helmet',
     {
       resolve: `gatsby-plugin-manifest`,
       options: {
@@ -16,7 +15,7 @@ module.exports = {
         theme_color: '#663399',
         display: 'standalone',
         // display: 'minimal-ui',
-        icon: 'src/images/logo.webp', // This path is relative to the root of the site.
+        icon: 'src/images/logo2.webp', // This path is relative to the root of the site.
       },
     },
     {

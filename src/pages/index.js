@@ -113,3 +113,13 @@ class IndexPage extends React.Component {
 }
 
 export default IndexPage
+
+export const Head = () => (
+  <>
+    <title>ZedCode</title>
+    <meta name="description" content="ZedCode di Alessandro Zandonà e Giovanni Zuolo" />
+    <meta name="keywords" content="sviluppo web, web app padova, siti web, applicazioni mobile, saas padova" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="author" content="Alessandro Zandonà & Giovanni Zuolo" />
+  </>
+)
